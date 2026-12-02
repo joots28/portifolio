@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070b17">
+  <meta name="description" content="Explore a estrutura interna dos oito planetas do Sistema Solar em uma experiência 3D interativa.">
+  <title>Vista Explodida 3D — ÓRBITA</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./exploded.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script type="module" src="./exploded.js"></script>
+</head>
+<body>
+  <div class="space-noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./index.html" aria-label="Voltar ao Órbita">
+      <span class="brand-symbol">◉</span>
+      <span>ÓRBITA<small>ATLAS CÓSMICO</small></span>
+    </a>
+    <div class="topbar-center"><span class="status-dot"></span> LABORATÓRIO DE ESTRUTURA PLANETÁRIA</div>
+    <a class="back-link" href="./index.html">← Voltar ao atlas</a>
+  </header>
+
+  <main class="workspace">
+    <section class="intro">
+      <div class="eyebrow">EXPLORAÇÃO 3D <span> / </span> MODO AVANÇADO</div>
+      <h1>Por dentro<br><em>dos mundos.</em></h1>
+      <p>Separe as camadas, observe a estrutura e investigue o interior dos oito planetas do Sistema Solar.</p>
+    </section>
+
+    <nav class="planet-picker" id="planet-picker" aria-label="Selecionar planeta">
+      <button data-planet="mercury" type="button">01 <span>Mercúrio</span></button>
+      <button data-planet="venus" type="button">02 <span>Vênus</span></button>
+      <button data-planet="earth" type="button">03 <span>Terra</span></button>
+      <button data-planet="mars" type="button">04 <span>Marte</span></button>
+      <button data-planet="jupiter" type="button">05 <span>Júpiter</span></button>
+      <button data-planet="saturn" type="button">06 <span>Saturno</span></button>
+      <button data-planet="uranus" type="button">07 <span>Urano</span></button>
+      <button data-planet="neptune" type="button">08 <span>Netuno</span></button>
+    </nav>
+
+    <section class="explorer-grid">
+      <div class="viewport-panel">
+        <div class="viewport-top"><span id="view-label">TERRA / CORTE ESTRUTURAL</span><span class="live-indicator">● RENDER 3D AO VIVO</span></div>
+        <div class="canvas-wrap" id="canvas-wrap">
+          <canvas id="planet-canvas" aria-label="Modelo tridimensional interativo do planeta selecionado"></canvas>
+          <div class="loading" id="loading">Construindo modelo 3D…</div>
+          <div class="axis-note">ARRASTE PARA GIRAR <span>·</span> SCROLL PARA ZOOM</div>
+        </div>
+        <div class="viewport-footer">
+          <div class="model-state"><span class="state-dot"></span><span id="model-state">MODELO EM CAMADAS</span></div>
+          <button class="reset-button" id="reset-camera" type="button">↺ Redefinir câmera</button>
+        </div>
+      </div>
+
+      <aside class="inspector">
+        <div class="inspector-heading"><span>ANÁLISE PLANETÁRIA</span><span id="planet-number">03 / 08</span></div>
+        <h2 id="planet-title">Terra</h2>
+        <p class="planet-kind" id="planet-kind">PLANETA ROCHOSO</p>
+        <p class="planet-summary" id="planet-summary">Um mundo diferenciado em crosta, manto e núcleo, com água líquida abundante na superfície.</p>
+        <div class="layer-heading"><span>CAMADAS IDENTIFICADAS</span><span id="layer-count">04</span></div>
+        <div class="layer-list" id="layer-list"></div>
+        <div class="selected-layer" id="selected-layer">
+          <span class="selected-kicker">CAMADA EM FOCO</span>
+          <strong id="selected-title">Núcleo interno</strong>
+          <p id="selected-description">Região central sólida, composta principalmente por ferro e níquel.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="controls-panel">
+      <div class="control-block explode-control">
+        <div class="control-label"><label for="explode-range">SEPARAÇÃO DAS CAMADAS</label><output id="explode-value">65%</output></div>
+        <input id="explode-range" type="range" min="0" max="100" value="65">
+        <div class="range-ends"><span>AGRUPADAS</span><span>EXPLODIDAS</span></div>
+      </div>
+      <div class="control-actions">
+        <button class="action-button primary" id="toggle-explode" type="button">Reagrupar camadas</button>
+        <button class="action-button" id="toggle-spin" type="button">Pausar rotação</button>
+        <button class="action-button" id="toggle-labels" type="button" aria-pressed="true">Ocultar rótulos</button>
+      </div>
+    </section>
+
+    <div class="science-note"><span>i</span><p><strong>Nota científica:</strong> a vista é um modelo didático, não uma imagem observada diretamente. A estrutura interna de cada planeta é inferida por medições geofísicas, gravidade, campo magnético e modelos. As camadas e suas espessuras são esquemáticas e não estão em escala.</p></div>
+  </main>
+  <footer class="footer"><span>ÓRBITA — ATLAS CÓSMICO</span><span>MODELO EDUCATIVO · THREE.JS / WEBGL</span><a href="./index.html">VOLTAR AO SISTEMA SOLAR ↗</a></footer>
+</body>
+</html>
