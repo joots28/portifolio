@@ -242,7 +242,11 @@ function updatePlanet(index, moveFocus) {
     selectedTab.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "nearest" });
   }
   const explodedLink = document.getElementById("exploded-link");
-  if (explodedLink) explodedLink.href = "./exploded.html?planet=" + planet.slug;
+  if (explodedLink) {
+    explodedLink.hidden = planet.slug !== "earth";
+    explodedLink.href = "./exploded.html";
+    explodedLink.setAttribute("aria-label", "Abrir a vista explodida 3D da Terra");
+  }
   document.title = "ÓRBITA — " + planet.name + " | Sistema Solar";
   document.documentElement.style.setProperty("--planet-color", planet.color);
 }
