@@ -22,7 +22,7 @@ A aplicação é estática: não precisa de servidor de aplicação, banco de da
 
 ## Laboratório 3D — Vista Explodida
 
-Abra `exploded.html` para explorar modelos didáticos das estruturas internas dos oito planetas. A página usa Three.js via CDN e WebGL, sem etapa de build ou instalação local. É possível selecionar o planeta, girar e aproximar a câmera, separar/reagrupar as camadas e consultar a descrição de cada região. O modelo é esquemático: não representa espessuras em escala nem uma observação direta do interior. Em gigantes gasosos e de gelo, as divisões representam regiões internas inferidas por modelos científicos, não camadas sólidas como a crosta terrestre.
+Abra `exploded.html` para explorar modelos didáticos das estruturas internas dos oito planetas. A página usa Three.js via CDN e WebGL, sem etapa de build ou instalação local. É possível selecionar o planeta, girar e aproximar a câmera, separar/reagrupar as camadas, clicar diretamente em uma região do modelo e consultar sua descrição no inspetor. O modelo é esquemático: não representa espessuras em escala nem uma observação direta do interior. Em gigantes gasosos e de gelo, as divisões representam regiões internas inferidas por modelos científicos, não camadas sólidas como a crosta terrestre.
 
 ## Conteúdo e precisão
 
