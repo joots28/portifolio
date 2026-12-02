@@ -181,7 +181,7 @@ function buildModel(key) {
   const geometry = new THREE.SphereGeometry(1,64,48,0,Math.PI*2,0,Math.PI);
   planet.layers.forEach((layer,index) => {
     const group = new THREE.Group();
-    const material = makeMaterial(layer.color,{roughness:.82,metalness:index===planet.layers.length-1?.22:.03});
+    const material = makeMaterial(layer.color,{roughness:.82,metalness: index === planet.layers.length - 1 ? 0.22 : 0.03});
     const mesh = new THREE.Mesh(geometry.clone(),material);
     mesh.scale.setScalar(layer.radius);
     group.add(mesh);
@@ -315,7 +315,7 @@ document.querySelector("#toggle-spin").addEventListener("click",event=>{
 });
 document.querySelector("#toggle-labels").addEventListener("click",event=>{
   labelsVisible=!labelsVisible;
-  layerList.style.opacity=labelsVisible?"1":".35";
+  layerList.hidden=!labelsVisible;
   event.currentTarget.textContent=labelsVisible?"Ocultar rótulos":"Mostrar rótulos";
   event.currentTarget.setAttribute("aria-pressed",String(labelsVisible));
 });
