@@ -161,14 +161,18 @@ function makeMaterial(color, options={}) {
   });
 }
 
+function disposeObject(object) {
+  object.traverse(child => {
+    child.geometry?.dispose();
+    if (Array.isArray(child.material)) child.material.forEach(material => material.dispose());
+    else child.material?.dispose();
+  });
+}
+
 function clearModel() {
-  while (modelRoot.children.length) {
-    const object = modelRoot.children.pop();
-    object.traverse?.(child => {
-      child.geometry?.dispose();
-      if (Array.isArray(child.material)) child.material.forEach(m=>m.dispose());
-      else child.material?.dispose();
-    });
+  for (const object of [...modelRoot.children]) {
+    modelRoot.remove(object);
+    disposeObject(object);
   }
   currentLayers = [];
 }
@@ -176,56 +180,81 @@ function clearModel() {
 function buildModel(key) {
   clearModel();
   const planet = PLANETS[key];
-  currentLayers = [];
-  const isRocky = ["mercury","venus","earth","mars"].includes(key);
-  const geometry = new THREE.SphereGeometry(1,64,48,0,Math.PI*2,0,Math.PI);
+  const isGasGiant = ["jupiter","saturn"].includes(key);
+  const isIceGiant = ["uranus","neptune"].includes(key);
+
+  // A missing longitudinal wedge exposes the concentric internal regions.
+  // This is a didactic cutaway, not a physically scaled geological section.
+  const cutawayStart = Math.PI * 0.08;
+  const cutawayLength = Math.PI * 1.72;
+
   planet.layers.forEach((layer,index) => {
     const group = new THREE.Group();
-    const material = makeMaterial(layer.color,{roughness:.82,metalness: index === planet.layers.length - 1 ? 0.22 : 0.03});
-    const mesh = new THREE.Mesh(geometry.clone(),material);
-    mesh.scale.setScalar(layer.radius);
+    const geometry = new THREE.SphereGeometry(
+      layer.radius, 80, 56, cutawayStart, cutawayLength, 0, Math.PI
+    );
+    const material = makeMaterial(layer.color, {
+      roughness: isGasGiant || isIceGiant ? 0.58 : 0.82,
+      metalness: index === planet.layers.length - 1 ? 0.2 : 0.025
+    });
+    const mesh = new THREE.Mesh(geometry, material);
     group.add(mesh);
+
+    // Add a subtle luminous outline to distinguish adjacent internal regions.
+    const edge = new THREE.LineSegments(
+      new THREE.EdgesGeometry(geometry, 28),
+      new THREE.LineBasicMaterial({ color: layer.color, transparent: true, opacity: 0.34 })
+    );
+    group.add(edge);
 
     if (index === 0 && planet.texture) {
       textureLoader.load(planet.texture, texture => {
-        if (activeKey !== key || !mesh.material) { texture.dispose(); return; }
+        if (activeKey !== key) {
+          texture.dispose();
+          return;
+        }
         texture.colorSpace = THREE.SRGBColorSpace;
         mesh.material.map = texture;
         mesh.material.color.set("#ffffff");
         mesh.material.needsUpdate = true;
-      },undefined,()=>{});
+      }, undefined, () => {});
     }
 
-    if (index === 0) {
+    // Atmospheres are represented separately and remain transparent around the cutaway.
+    if (index === 0 && !isGasGiant) {
       const atmosphere = new THREE.Mesh(
-        new THREE.SphereGeometry(layer.radius*1.025,48,32),
-        new THREE.MeshBasicMaterial({color:planet.color,transparent:true,opacity:.10,side:THREE.BackSide})
+        new THREE.SphereGeometry(layer.radius * 1.035, 56, 40),
+        new THREE.MeshBasicMaterial({
+          color: planet.color,
+          transparent: true,
+          opacity: 0.075,
+          side: THREE.BackSide,
+          depthWrite: false
+        })
       );
       group.add(atmosphere);
     }
 
-    const direction = isRocky ? (index - (planet.layers.length-1)/2) : (index - (planet.layers.length-1)/2);
-    const record = {group,mesh,layer,index,direction,baseRadius:layer.radius};
+    const direction = index - (planet.layers.length - 1) / 2;
+    const record = { group, mesh, layer, index, direction, baseRadius: layer.radius, edge };
     group.userData.layerIndex = index;
     modelRoot.add(group);
     currentLayers.push(record);
   });
+
   applyExplode(explodeAmount);
-  selectLayer(Math.min(selectedLayer,planet.layers.length-1));
+  selectLayer(Math.min(selectedLayer, planet.layers.length - 1));
 }
 
 function applyExplode(amount) {
   explodeAmount = amount;
-  const spacing = 1.05 * amount;
+  const spacing = 1.35 * amount;
   currentLayers.forEach(record => {
-    const {group,index,direction} = record;
-    group.position.set(0,direction*spacing,0);
-    group.scale.setScalar(1);
-    group.userData.targetY = direction*spacing;
+    record.group.userData.targetY = record.direction * spacing;
   });
-  document.querySelector("#explode-value").textContent = Math.round(amount*100)+"%";
-  document.querySelector("#model-state").textContent = amount > .04 ? "CAMADAS SEPARADAS" : "CAMADAS AGRUPADAS";
-  document.querySelector("#toggle-explode").textContent = amount > .04 ? "Reagrupar camadas" : "Explodir camadas";
+  document.querySelector("#explode-value").textContent = Math.round(amount * 100) + "%";
+  document.querySelector("#model-state").textContent = amount > 0.04 ? "CAMADAS SEPARADAS" : "CAMADAS AGRUPADAS";
+  document.querySelector("#toggle-explode").textContent = amount > 0.04 ? "Reagrupar camadas" : "Explodir camadas";
 }
 
 function selectLayer(index) {
@@ -235,9 +264,10 @@ function selectLayer(index) {
   document.querySelector("#selected-title").textContent = layer.name;
   document.querySelector("#selected-description").textContent = layer.description;
   [...layerList.children].forEach((item,i)=>item.classList.toggle("selected",i===selectedLayer));
-  currentLayers.forEach((record,i)=>{
-    record.mesh.material.emissiveIntensity = i===selectedLayer ? .22 : .035;
-    record.mesh.material.emissive.set(i===selectedLayer ? "#6bbbd4" : record.layer.color);
+  currentLayers.forEach((record, i) => {
+    record.mesh.material.emissiveIntensity = i === selectedLayer ? 0.2 : 0.025;
+    record.mesh.material.emissive.set(i === selectedLayer ? "#6bbbd4" : record.layer.color);
+    record.edge.material.opacity = i === selectedLayer ? 0.8 : 0.28;
   });
 }
 
@@ -290,7 +320,11 @@ window.addEventListener("beforeunload",()=>resizeObserver.disconnect());
 
 function animate() {
   animationFrame=requestAnimationFrame(animate);
-  if (spin && explodeAmount<.02) modelRoot.rotation.y+=.0015;
+  if (spin) modelRoot.rotation.y += 0.0012;
+  for (const record of currentLayers) {
+    const targetY = record.group.userData.targetY ?? 0;
+    record.group.position.y = THREE.MathUtils.lerp(record.group.position.y, targetY, 0.09);
+  }
   controls.update();
   renderer.render(scene,camera);
 }
