@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070b17">
-  <meta name="description" content="Explore a estrutura interna dos oito planetas do Sistema Solar em uma experiência 3D interativa.">
-  <title>Vista Explodida 3D — ÓRBITA</title>
+  <meta name="description" content="Explore a estrutura interna da Terra em um modelo 3D interativo com camadas, corte interno e perfil sísmico PREM.">
+  <title>Terra — Vista Explodida 3D | ÓRBITA</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://ssi.solarsystemscope.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./exploded.css">
   <script type="importmap">
@@ -28,72 +29,102 @@
       <span class="brand-symbol">◉</span>
       <span>ÓRBITA<small>ATLAS CÓSMICO</small></span>
     </a>
-    <div class="topbar-center"><span class="status-dot"></span> LABORATÓRIO DE ESTRUTURA PLANETÁRIA</div>
+    <div class="topbar-center"><span class="status-dot"></span> LABORATÓRIO DE ESTRUTURA TERRESTRE</div>
     <a class="back-link" href="./index.html">← Voltar ao atlas</a>
   </header>
 
   <main class="workspace">
     <section class="intro">
-      <div class="eyebrow">EXPLORAÇÃO 3D <span> / </span> MODO AVANÇADO</div>
-      <h1>Por dentro<br><em>dos mundos.</em></h1>
-      <p>Separe as camadas, observe a estrutura e investigue o interior dos oito planetas do Sistema Solar.</p>
+      <div class="eyebrow">EXPLORAÇÃO 3D <span>/</span> PLANETA 03</div>
+      <h1>Por dentro<br><em>da Terra.</em></h1>
+      <p>Separe as regiões internas, observe o corte estrutural e investigue o caminho da crosta até o núcleo. Esta é a primeira vista explodida do ÓRBITA.</p>
+      <div class="focus-chip">
+        <span class="focus-chip-dot"></span>
+        <span>MODELO DISPONÍVEL</span>
+        <strong>TERRA</strong>
+        <small>Os demais planetas continuam no atlas principal.</small>
+      </div>
     </section>
 
-    <nav class="planet-picker" id="planet-picker" aria-label="Selecionar planeta">
-      <button data-planet="mercury" type="button">01 <span>Mercúrio</span></button>
-      <button data-planet="venus" type="button">02 <span>Vênus</span></button>
-      <button data-planet="earth" type="button">03 <span>Terra</span></button>
-      <button data-planet="mars" type="button">04 <span>Marte</span></button>
-      <button data-planet="jupiter" type="button">05 <span>Júpiter</span></button>
-      <button data-planet="saturn" type="button">06 <span>Saturno</span></button>
-      <button data-planet="uranus" type="button">07 <span>Urano</span></button>
-      <button data-planet="neptune" type="button">08 <span>Netuno</span></button>
-    </nav>
-
-    <section class="explorer-grid">
+    <section class="explorer-grid" aria-label="Modelo interno da Terra">
       <div class="viewport-panel">
-        <div class="viewport-top"><span id="view-label">TERRA / CORTE ESTRUTURAL</span><span class="live-indicator">● RENDER 3D AO VIVO</span></div>
+        <div class="viewport-top">
+          <span id="view-label">TERRA / CORTE INTERNO</span>
+          <span class="live-indicator"><span class="live-dot"></span> MODELO 3D INTERATIVO</span>
+        </div>
         <div class="canvas-wrap" id="canvas-wrap">
-          <canvas id="planet-canvas" aria-label="Modelo tridimensional interativo do planeta selecionado"></canvas>
-          <div class="loading" id="loading">Construindo modelo 3D…</div>
-          <div class="axis-note">ARRASTE PARA GIRAR <span>·</span> SCROLL PARA ZOOM <span>·</span> CLIQUE NA CAMADA</div>
+          <canvas id="planet-canvas" aria-label="Modelo tridimensional em corte da estrutura interna da Terra"></canvas>
+          <div class="loading" id="loading">Construindo o modelo terrestre…</div>
+          <div class="axis-note">ARRASTE PARA GIRAR <span>·</span> SCROLL PARA ZOOM <span>·</span> CLIQUE EM UMA CAMADA</div>
         </div>
         <div class="viewport-footer">
-          <div class="model-state"><span class="state-dot"></span><span id="model-state">MODELO EM CAMADAS</span></div>
+          <div class="model-state"><span class="state-dot"></span><span id="model-state">CAMADAS SEPARADAS</span></div>
           <button class="reset-button" id="reset-camera" type="button">↺ Redefinir câmera</button>
         </div>
       </div>
 
       <aside class="inspector">
-        <div class="inspector-heading"><span>ANÁLISE PLANETÁRIA</span><span id="planet-number">03 / 08</span></div>
-        <h2 id="planet-title">Terra</h2>
-        <p class="planet-kind" id="planet-kind">PLANETA ROCHOSO</p>
-        <p class="planet-summary" id="planet-summary">Um mundo diferenciado em crosta, manto e núcleo, com água líquida abundante na superfície.</p>
-        <div class="layer-heading"><span>CAMADAS IDENTIFICADAS</span><span id="layer-count">04</span></div>
-        <div class="layer-list" id="layer-list"></div>
-        <div class="selected-layer" id="selected-layer">
-          <span class="selected-kicker">CAMADA EM FOCO</span>
-          <strong id="selected-title">Núcleo interno</strong>
-          <p id="selected-description">Região central sólida, composta principalmente por ferro e níquel.</p>
+        <div class="inspector-heading"><span>ANÁLISE DA ESTRUTURA</span><span> TERRA / 01</span></div>
+        <h2>Terra<span class="title-period">.</span></h2>
+        <p class="planet-kind">PLANETA ROCHOSO · RAIO MÉDIO 6.371 KM</p>
+        <p class="planet-summary">A Terra é formada por camadas com diferentes composições, densidades e estados físicos. As regiões mais profundas são estudadas principalmente por ondas sísmicas.</p>
+        <div class="layer-heading"><span>REGIÕES IDENTIFICADAS</span><span id="layer-count">06</span></div>
+        <div class="layer-list" id="layer-list" aria-label="Selecionar região interna"></div>
+        <div class="selected-layer" id="selected-layer" aria-live="polite">
+          <span class="selected-kicker">REGIÃO EM FOCO</span>
+          <strong id="selected-title">Crosta</strong>
+          <p id="selected-description">A camada rochosa externa da Terra, onde estão os continentes e os fundos oceânicos.</p>
+          <div class="selected-stats">
+            <div><span>PROFUNDIDADE</span><strong id="selected-depth">0–70 km</strong></div>
+            <div><span>ESTADO FÍSICO</span><strong id="selected-state">Sólido</strong></div>
+            <div><span>DENSIDADE</span><strong id="selected-density">2,6–3,0 g/cm³</strong></div>
+          </div>
         </div>
       </aside>
     </section>
 
-    <section class="controls-panel">
+    <section class="controls-panel" aria-label="Controles do modelo 3D">
       <div class="control-block explode-control">
         <div class="control-label"><label for="explode-range">SEPARAÇÃO DAS CAMADAS</label><output id="explode-value">65%</output></div>
-        <input id="explode-range" type="range" min="0" max="100" value="65">
+        <input id="explode-range" type="range" min="0" max="100" value="65" aria-label="Separação das camadas">
         <div class="range-ends"><span>AGRUPADAS</span><span>EXPLODIDAS</span></div>
       </div>
       <div class="control-actions">
         <button class="action-button primary" id="toggle-explode" type="button">Reagrupar camadas</button>
         <button class="action-button" id="toggle-spin" type="button">Pausar rotação</button>
-        <button class="action-button" id="toggle-labels" type="button" aria-pressed="true">Ocultar rótulos</button>
+        <button class="action-button" id="toggle-labels" type="button" aria-pressed="true">Ocultar lista</button>
       </div>
     </section>
 
-    <div class="science-note"><span>i</span><p><strong>Nota científica:</strong> a vista é um modelo didático, não uma imagem observada diretamente. A estrutura interna de cada planeta é inferida por medições geofísicas, gravidade, campo magnético e modelos. As camadas e suas espessuras são esquemáticas e não estão em escala.</p></div>
+    <section class="profile-panel" aria-labelledby="profile-heading">
+      <div class="profile-copy">
+        <div class="eyebrow">DADOS GEOFÍSICOS <span>/</span> PREM</div>
+        <h2 id="profile-heading">O interior revelado<br><em>pelas ondas sísmicas.</em></h2>
+        <p>O perfil relaciona profundidade, densidade e velocidade das ondas sísmicas P. Mudanças bruscas ajudam a identificar limites entre regiões internas, como a transição entre o manto e o núcleo externo.</p>
+        <div class="chart-legend">
+          <span><i class="legend-density"></i> Densidade (g/cm³)</span>
+          <span><i class="legend-velocity"></i> Velocidade P (km/s)</span>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-heading"><span>PERFIL DE REFERÊNCIA</span><span>SUPERFÍCIE → CENTRO</span></div>
+        <div class="chart-wrap">
+          <canvas id="prem-chart" role="img" aria-label="Gráfico esquemático de densidade e velocidade das ondas P conforme a profundidade terrestre"></canvas>
+        </div>
+        <p class="chart-note">Valores de referência aproximados do modelo PREM. Selecione uma região para indicar sua profundidade no gráfico.</p>
+      </div>
+    </section>
+
+    <div class="science-note">
+      <span>i</span>
+      <p><strong>Nota científica:</strong> o corte é didático e não está em escala. A crosta e algumas regiões de transição foram ampliadas visualmente para facilitar a leitura. Temperaturas e densidades variam conforme a profundidade e o modelo adotado; os limites são aproximados. O núcleo externo é líquido, enquanto o núcleo interno é sólido devido à pressão extrema.</p>
+    </div>
   </main>
-  <footer class="footer"><span>ÓRBITA — ATLAS CÓSMICO</span><span>MODELO EDUCATIVO · THREE.JS / WEBGL</span><a href="./index.html">VOLTAR AO SISTEMA SOLAR ↗</a></footer>
+
+  <footer class="footer">
+    <span>ÓRBITA — ATLAS CÓSMICO</span>
+    <span>MODELO EDUCATIVO · THREE.JS / WEBGL</span>
+    <a href="./index.html">VOLTAR AO SISTEMA SOLAR ↗</a>
+  </footer>
 </body>
 </html>
