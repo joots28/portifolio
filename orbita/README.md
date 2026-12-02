@@ -20,6 +20,10 @@ A aplicação é estática: não precisa de servidor de aplicação, banco de da
 - Em celular, deslize horizontalmente sobre a área principal do planeta.
 - Na seção de escala, selecione qualquer planeta para abrir seu dossiê.
 
+## Laboratório 3D — Vista Explodida
+
+Abra `exploded.html` para explorar modelos didáticos das estruturas internas dos oito planetas. A página usa Three.js via CDN e WebGL, sem etapa de build ou instalação local. É possível selecionar o planeta, girar e aproximar a câmera, separar/reagrupar as camadas e consultar a descrição de cada região. O modelo é esquemático: não representa espessuras em escala nem uma observação direta do interior. Em gigantes gasosos e de gelo, as divisões representam regiões internas inferidas por modelos científicos, não camadas sólidas como a crosta terrestre.
+
 ## Conteúdo e precisão
 
 Os números são aproximados e apresentados para fins educativos. Diâmetros equatoriais, distâncias médias ao Sol, períodos orbitais e temperaturas são arredondados; a temperatura indicada varia conforme o tipo de planeta e a região medida.
