@@ -241,6 +241,8 @@ function updatePlanet(index, moveFocus) {
   if (selectedTab && selectedTab.scrollIntoView) {
     selectedTab.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest", inline: "nearest" });
   }
+  const explodedLink = document.getElementById("exploded-link");
+  if (explodedLink) explodedLink.href = "./exploded.html?planet=" + planet.slug;
   document.title = "ÓRBITA — " + planet.name + " | Sistema Solar";
   document.documentElement.style.setProperty("--planet-color", planet.color);
 }
