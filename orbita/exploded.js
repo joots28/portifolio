@@ -330,6 +330,39 @@ function animate() {
 }
 animate();
 
+// Picking a visible shell selects the matching layer in the inspector.
+const raycaster = new THREE.Raycaster();
+const pointer = new THREE.Vector2();
+let pointerStart = null;
+
+canvas.addEventListener("pointerdown", event => {
+  pointerStart = { x: event.clientX, y: event.clientY };
+});
+
+canvas.addEventListener("pointerup", event => {
+  if (!pointerStart) return;
+  const moved = Math.hypot(event.clientX - pointerStart.x, event.clientY - pointerStart.y);
+  pointerStart = null;
+  if (moved > 6) return;
+
+  const bounds = canvas.getBoundingClientRect();
+  pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+  pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+
+  const hits = raycaster.intersectObjects(currentLayers.map(record => record.mesh), false);
+  if (hits.length) selectLayer(hits[0].object.parent.userData.layerIndex);
+});
+
+canvas.addEventListener("pointermove", event => {
+  const bounds = canvas.getBoundingClientRect();
+  pointer.x = ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+  pointer.y = -((event.clientY - bounds.top) / bounds.height) * 2 + 1;
+  raycaster.setFromCamera(pointer, camera);
+  const hits = raycaster.intersectObjects(currentLayers.map(record => record.mesh), false);
+  canvas.style.cursor = hits.length ? "pointer" : "grab";
+});
+
 picker.addEventListener("click",event=>{
   const button=event.target.closest("[data-planet]");
   if (button) setPlanet(button.dataset.planet);
