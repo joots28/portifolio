@@ -164,8 +164,13 @@ function makeMaterial(color, options={}) {
 function disposeObject(object) {
   object.traverse(child => {
     child.geometry?.dispose();
-    if (Array.isArray(child.material)) child.material.forEach(material => material.dispose());
-    else child.material?.dispose();
+    const materials = Array.isArray(child.material) ? child.material : [child.material];
+    materials.filter(Boolean).forEach(material => {
+      for (const value of Object.values(material)) {
+        if (value && value.isTexture) value.dispose();
+      }
+      material.dispose();
+    });
   });
 }
 
@@ -209,7 +214,7 @@ function buildModel(key) {
 
     if (index === 0 && planet.texture) {
       textureLoader.load(planet.texture, texture => {
-        if (activeKey !== key) {
+        if (activeKey !== key || !modelRoot.children.includes(group)) {
           texture.dispose();
           return;
         }
